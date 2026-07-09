@@ -97,9 +97,9 @@ abstract public class StringDialog {
         }
         this.dialog = createDialog(frame);
         getChoiceBox().setSelectedIndex(0);
-        var last = this.history.isEmpty()
+        NamedEntry last = this.history.isEmpty()
             ? null
-            : this.history.getFirst();
+            : this.history.get(0);
         getNameField()
             .setText(last == null
                 ? ""

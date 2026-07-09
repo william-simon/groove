@@ -6,6 +6,7 @@
 	
 	<properties>
 		<revision>7.5.2</revision>
+		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.test.skip>true</maven.test.skip>
 	</properties>
@@ -49,7 +50,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.12.1</version>
 				<configuration>
-					<release>21</release>
+					<release>${maven.compiler.release}</release>
 	                <parameters>true</parameters>
                     <compilerArgs>
 			            <arg>-Xlint:unchecked</arg>

@@ -662,12 +662,15 @@ public sealed interface AspectContent
          * of the object is compatible with the content type.
          */
         AspectContent wrapContent(Object content) {
-            return switch (content) {
-            case String text -> new IdContent(this, text);
-            case Constant cons -> new ConstContent(this, cons);
-            case ExprTree tree -> new ExprContent(this, tree);
-            default -> errorContent(content);
-            };
+            if (content instanceof String text) {
+                return new IdContent(this, text);
+            } else if (content instanceof Constant cons) {
+                return new ConstContent(this, cons);
+            } else if (content instanceof ExprTree tree) {
+                return new ExprContent(this, tree);
+            } else {
+                return errorContent(content);
+            }
         }
 
         AspectContent errorContent(Object content) {

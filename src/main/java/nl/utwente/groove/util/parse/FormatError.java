@@ -393,11 +393,13 @@ public class FormatError
         if (result != 0) {
             return result;
         }
-        return switch (el1) {
-        case Node n1 -> nodeComparator.compare(n1, (Node) el2);
-        case Edge e1 -> edgeComparator.compare(e1, (Edge) el2);
-        default -> throw Exceptions.unreachable();
-        };
+        if (el1 instanceof Node n1) {
+            return nodeComparator.compare(n1, (Node) el2);
+        } else if (el1 instanceof Edge e1) {
+            return edgeComparator.compare(e1, (Edge) el2);
+        } else {
+            throw Exceptions.unreachable();
+        }
     };
     /** Comparator for lists of graph elements. */
     private static final Comparator<Collection<Element>> elemsComparator

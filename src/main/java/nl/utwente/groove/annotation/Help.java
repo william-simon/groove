@@ -294,15 +294,13 @@ public class Help {
             }
         } else if (source instanceof Executable x) {
             var parNames = new LinkedList<String>();
-            switch (x) {
-            case Constructor<?> c:
+            if (x instanceof Constructor<?> c) {
                 var claz = c.getDeclaringClass();
                 if (claz.getAnnotation(UserType.class) != null) {
                     opName = claz.getSimpleName();
                     resultSort = Sort.USER.name();
                 }
-                break;
-            case Method m:
+            } else if (x instanceof Method m) {
                 if (m.getAnnotation(UserOperation.class) != null) {
                     opName = m.getName();
                     if (!Modifier.isStatic(m.getModifiers())) {

@@ -43,10 +43,9 @@ public class Operator implements Comparable<Operator> {
         this.varArgs = false;
         this.zeroArgs = false;
         this.constructor = executable instanceof Constructor;
-        this.name = switch (executable) {
-        case Method m -> m.getName();
-        case Constructor<?> c -> c.getDeclaringClass().getSimpleName();
-        };
+        this.name = executable instanceof Method m
+            ? m.getName()
+            : ((Constructor<?>) executable).getDeclaringClass().getSimpleName();
         this.parameterSorts = new ArrayList<>();
         if (!this.constructor && !Modifier.isStatic(executable.getModifiers())) {
             this.parameterSorts.add(Sort.USER);
@@ -55,10 +54,9 @@ public class Operator implements Comparable<Operator> {
             this.parameterSorts.add(toParSort(t));
         }
         this.arity = this.parameterSorts.size();
-        var returnType = switch (executable) {
-        case Method m -> m.getReturnType();
-        case Constructor<?> c -> c.getDeclaringClass();
-        };
+        var returnType = executable instanceof Method m
+            ? m.getReturnType()
+            : ((Constructor<?>) executable).getDeclaringClass();
         this.returnSort = toReturnSort(returnType);
         this.symbol = null;
         this.kind = OpKind.CALL;

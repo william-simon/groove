@@ -450,10 +450,12 @@ public class CTLModelChecker extends GrooveCmdLineTool<Object> {
 
         /** Returns a proposition argument for a host node. */
         private Arg toArg(HostNode n) {
-            return switch (n) {
-            case DefaultHostNode d -> Arg.arg(d.toString());
-            case ValueNode v -> Arg.arg(v.toTerm());
-            };
+            if (n instanceof DefaultHostNode d) {
+                return Arg.arg(d.toString());
+            } else {
+                var v = (ValueNode) n;
+                return Arg.arg(v.toTerm());
+            }
         }
 
         @Override

@@ -171,10 +171,10 @@ public class RuleLabel extends ALabel {
      * text of the atom. Returns <code>null</code> otherwise.
      */
     public @Nullable String getAtomText() {
-        return switch (getMatchExpr()) {
-        case Atom atom -> atom.text();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Atom atom
+            ? atom.text()
+            : null;
     }
 
     /**
@@ -185,11 +185,14 @@ public class RuleLabel extends ALabel {
      * <code>null</code> otherwise.
      */
     public @Nullable TypeLabel getTypeLabel() {
-        return switch (getMatchExpr()) {
-        case Atom atom -> atom.toTypeLabel();
-        case Sharp sharp -> sharp.getSharpLabel();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        if (expr instanceof Atom atom) {
+            return atom.toTypeLabel();
+        } else if (expr instanceof Sharp sharp) {
+            return sharp.getSharpLabel();
+        } else {
+            return null;
+        }
     }
 
     /** Tests if this label wraps a {@link nl.utwente.groove.automaton.RegExpr.Empty}. */
@@ -246,10 +249,10 @@ public class RuleLabel extends ALabel {
      * expression. Returns <code>null</code> otherwise.
      */
     public @Nullable List<RegExpr> getChoiceOperands() {
-        return switch (getMatchExpr()) {
-        case Choice choice -> choice.getOperands();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Choice choice
+            ? choice.getOperands()
+            : null;
     }
 
     /** Tests if this label wraps a {@link nl.utwente.groove.automaton.RegExpr.Seq}. */
@@ -263,10 +266,10 @@ public class RuleLabel extends ALabel {
      * <code>null</code> in all other cases.
      */
     public @Nullable List<RegExpr> getSeqOperands() {
-        return switch (getMatchExpr()) {
-        case Seq seq -> seq.getOperands();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Seq seq
+            ? seq.getOperands()
+            : null;
     }
 
     /** Tests if this label wraps a {@link nl.utwente.groove.automaton.RegExpr.Star}. */
@@ -280,10 +283,10 @@ public class RuleLabel extends ALabel {
      * Returns <code>null</code> otherwise.
      */
     public @Nullable RegExpr getStarOperand() {
-        return switch (getMatchExpr()) {
-        case Star star -> star.getOperand();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Star star
+            ? star.getOperand()
+            : null;
     }
 
     /** Tests if this label wraps a {@link nl.utwente.groove.automaton.RegExpr.Plus}. */
@@ -297,10 +300,10 @@ public class RuleLabel extends ALabel {
      * Returns <code>null</code> otherwise.
      */
     public @Nullable RegExpr getPlusOperand() {
-        return switch (getMatchExpr()) {
-        case Plus plus -> plus.getOperand();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Plus plus
+            ? plus.getOperand()
+            : null;
     }
 
     /** Tests if this label wraps a {@link nl.utwente.groove.automaton.RegExpr.Inv}. */
@@ -314,10 +317,10 @@ public class RuleLabel extends ALabel {
      * <code>null</code> otherwise.
      */
     public @Nullable RuleLabel getInvLabel() {
-        return switch (getMatchExpr()) {
-        case Inv inv -> inv.getOperand().toLabel();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Inv inv
+            ? inv.getOperand().toLabel()
+            : null;
     }
 
     /** Tests if this label wraps a {@link Neg}. */
@@ -327,10 +330,8 @@ public class RuleLabel extends ALabel {
 
     /** Tests if this label wraps a {@link Neg} satisfying a given property. */
     public boolean isNeg(Predicate<Neg> prop) {
-        return switch (getMatchExpr()) {
-        case Neg neg -> prop.test(neg);
-        default -> false;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Neg neg && prop.test(neg);
     }
 
     /**
@@ -339,10 +340,10 @@ public class RuleLabel extends ALabel {
      * <code>null</code> in all other cases.
      */
     public @Nullable RegExpr getNegOperand() {
-        return switch (getMatchExpr()) {
-        case Neg neg -> neg.getOperand();
-        default -> null;
-        };
+        var expr = getMatchExpr();
+        return expr instanceof Neg neg
+            ? neg.getOperand()
+            : null;
     }
 
     /** Returns the set of label variables occurring in this label. */

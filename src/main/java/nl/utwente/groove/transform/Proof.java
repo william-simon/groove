@@ -18,7 +18,7 @@ package nl.utwente.groove.transform;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.SequencedSet;
+import java.util.Set;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
@@ -101,12 +101,12 @@ public class Proof {
     private final @Nullable RuleToHostMap patternMap;
 
     /** Returns the set of proofs of sub-conditions. */
-    public SequencedSet<Proof> getSubProofs() {
+    public Set<Proof> getSubProofs() {
         return this.subProofs;
     }
 
     /** The proofs of the sub-conditions. */
-    private final SequencedSet<Proof> subProofs = new java.util.LinkedHashSet<>();
+    private final Set<Proof> subProofs = new java.util.LinkedHashSet<>();
 
     /** Returns the (host graph) edges used as images in the proof. */
     public HostEdgeSet getEdgeValues() {

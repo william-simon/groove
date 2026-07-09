@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GROOVE Tutorial</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cjrtnc.leaningtech.com/4.3/loader.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>GROOVE Simulator</h1>
+          <p data-current-section>Loading tutorial</p>
+        </div>
+        <span class="status" data-status>Preparing runtime</span>
+      </header>
+      <section class="workspace">
+        <aside class="sample-panel" aria-label="Sections">
+          <div class="sample-toolbar">
+            <label for="section-search">Sections</label>
+            <input id="section-search" type="search" placeholder="Filter">
+          </div>
+          <div class="sample-list" data-section-list></div>
+        </aside>
+        <aside class="sample-detail" aria-label="Section description">
+          <div class="sample-detail-content" data-section-detail></div>
+        </aside>
+        <section id="cheerpj-display" class="display" aria-label="GROOVE Simulator"></section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

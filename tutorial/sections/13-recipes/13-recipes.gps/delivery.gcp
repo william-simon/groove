@@ -1,0 +1,2 @@
+recipe deliver() { pickup; move*; dropoff; }
+deliver();

@@ -111,15 +111,17 @@ public class LTSEntry implements LabelEntry {
 
     @Override
     public String getToolTipDescription() {
-        return switch (this.content) {
-        case RuleTransitionLabel l -> l.hasRole(EdgeRole.BINARY)
-            ? "transition label"
-            : "graph condition";
-        case StatePropertyLabel l -> (l.prop().isSystem()
-            ? "system-defined"
-            : "user-defined") + " state property: " + l.getDescription();
-        default -> throw Exceptions.unreachable();
-        };
+        if (this.content instanceof RuleTransitionLabel l) {
+            return l.hasRole(EdgeRole.BINARY)
+                ? "transition label"
+                : "graph condition";
+        } else if (this.content instanceof StatePropertyLabel l) {
+            return (l.prop().isSystem()
+                ? "system-defined"
+                : "user-defined") + " state property: " + l.getDescription();
+        } else {
+            throw Exceptions.unreachable();
+        }
     }
 
     @Override

@@ -79,7 +79,7 @@ public class CompositeHostModel extends ResourceModel<HostGraph> {
         AspectGraph result = null;
         var hostModels = getHostModels();
         if (hostModels.size() == 1) {
-            result = hostModels.getFirst().getSource();
+            result = hostModels.get(0).getSource();
         } else if (hostModels.size() > 1) {
             result = AspectGraph.mergeGraphs(getGrammar().getActiveGraphs(HOST));
         }
@@ -184,7 +184,7 @@ public class CompositeHostModel extends ResourceModel<HostGraph> {
         HostModel result = null;
         var hostModels = getHostModels();
         if (hostModels.size() == 1) {
-            result = hostModels.getFirst();
+            result = hostModels.get(0);
         } else if (hostModels.size() > 1) {
             result = new HostModel(getGrammar(), getSource());
         }

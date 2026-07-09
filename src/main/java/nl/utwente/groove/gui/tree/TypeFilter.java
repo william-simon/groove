@@ -288,12 +288,14 @@ class TypeFilter extends LabelFilter<AspectGraph,TypeEntry> {
 
         @Override
         public @NonNull String getToolTipDescription() {
-            return switch (this.content) {
-            case TypeNode n -> "node type";
-            case TypeEdge e -> e.label().hasRole(EdgeRole.BINARY)
-                ? "edge label"
-                : "flag";
-            };
+            if (this.content instanceof TypeNode) {
+                return "node type";
+            } else {
+                var e = (TypeEdge) this.content;
+                return e.label().hasRole(EdgeRole.BINARY)
+                    ? "edge label"
+                    : "flag";
+            }
         }
 
         @Override

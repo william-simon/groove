@@ -132,10 +132,9 @@ public class TypeTree extends LabelTree<AspectGraph> {
         var result = super.getText(entry);
         var typeEntry = (TypeEntry) entry;
         TypeElement typeElement = typeEntry.getContent();
-        TypeNode typeNode = switch (typeElement) {
-        case TypeNode n -> n;
-        case TypeEdge e -> e.source();
-        };
+        TypeNode typeNode = typeElement instanceof TypeNode n
+            ? n
+            : ((TypeEdge) typeElement).source();
         Color color = typeNode.getColor();
         if (color != null) {
             HTMLConverter.createColorTag(color).on(result);

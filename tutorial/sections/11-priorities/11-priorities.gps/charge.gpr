@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gxl xmlns="http://www.gupro.de/GXL/gxl-1.0.dtd">
+  <graph edgemode="directed" edgeids="false" role="rule" id="charge">
+    <attr name="priority">
+      <string>5</string>
+    </attr>
+    <node id="n0">
+      <attr name="layout">
+        <string>80 80 80 40</string>
+      </attr>
+    </node>
+    <edge to="n0" from="n0">
+      <attr name="label">
+        <string>type:Robot</string>
+      </attr>
+    </edge>
+    <edge to="n0" from="n0">
+      <attr name="label">
+        <string>flag:lowBattery</string>
+      </attr>
+    </edge>
+    <node id="n1">
+      <attr name="layout">
+        <string>240 80 80 40</string>
+      </attr>
+    </node>
+    <edge to="n1" from="n1">
+      <attr name="label">
+        <string>type:Location</string>
+      </attr>
+    </edge>
+    <edge to="n1" from="n1">
+      <attr name="label">
+        <string>flag:charger</string>
+      </attr>
+    </edge>
+    <edge to="n1" from="n0">
+      <attr name="label">
+        <string>at</string>
+      </attr>
+    </edge>
+    <edge to="n0" from="n0">
+      <attr name="label">
+        <string>del:flag:lowBattery</string>
+      </attr>
+    </edge>
+    <edge to="n0" from="n0">
+      <attr name="label">
+        <string>new:flag:charged</string>
+      </attr>
+    </edge>
+  </graph>
+</gxl>

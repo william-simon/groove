@@ -368,8 +368,7 @@ public enum AlgebraFamily implements DocumentedEnum {
         @Override
         protected Object invoke(List<Object> args) throws ReflectiveOperationException {
             var argsArray = args.toArray();
-            switch (this.executable) {
-            case Method m:
+            if (this.executable instanceof Method m) {
                 if (Modifier.isStatic(m.getModifiers())) {
                     return m.invoke(getDeclaringAlgebra(), argsArray);
                 } else {
@@ -377,7 +376,8 @@ public enum AlgebraFamily implements DocumentedEnum {
                     var others = Arrays.copyOfRange(argsArray, 1, argsArray.length);
                     return m.invoke(self, others);
                 }
-            case Constructor<?> c:
+            } else {
+                var c = (Constructor<?>) this.executable;
                 return c.newInstance(argsArray);
             }
         }
